@@ -67,10 +67,21 @@ private struct DesktopPetModelScene: View {
     /// Turned by the drag. The cat keeps its own rotation, which stands the
     /// Z-up USD file upright.
     @State private var turntable = Entity()
+    @State private var playback: DesktopPetPlaybackCoordinator
 
-    private struct Performance: Hashable {
-        var pose: DesktopPetPose
-        var pettedAt: Date?
+    init(
+        cat: Entity,
+        pose: DesktopPetPose,
+        pettedAt: Date?,
+        framing: DesktopPetModelView.Framing,
+        yaw: Binding<Float>?
+    ) {
+        self.cat = cat
+        self.pose = pose
+        self.pettedAt = pettedAt
+        self.framing = framing
+        self.yaw = yaw
+        _playback = State(initialValue: DesktopPetPlaybackCoordinator(pose: pose))
     }
 
     private var currentYaw: Float { yaw?.wrappedValue ?? localYaw }
@@ -106,9 +117,23 @@ private struct DesktopPetModelScene: View {
                 .onEnded { _ in dragStartYaw = nil },
             isEnabled: framing == .page
         )
-        .task(id: Performance(pose: pose, pettedAt: pettedAt)) {
-            let justPetted = pettedAt.map { abs($0.timeIntervalSinceNow) < 10 } ?? false
-            await DesktopPetModel.perform(pose, on: cat, celebrating: pose == .happy && justPetted)
+        .task(id: playback.request) {
+            let request = playback.request
+            switch request {
+            case .idle(let pose):
+                await DesktopPetModel.performIdle(pose, on: cat)
+            case .interaction(let date):
+                await DesktopPetModel.performInteraction(on: cat)
+                guard !Task.isCancelled else { return }
+                playback.interactionFinished(for: date)
+            }
+        }
+        .onChange(of: pose, initial: true) { _, pose in
+            playback.poseChanged(to: pose)
+        }
+        .onChange(of: pettedAt) { oldValue, newValue in
+            guard let newValue, newValue != oldValue else { return }
+            playback.petted(at: newValue)
         }
     }
 }
@@ -139,15 +164,12 @@ private enum DesktopPetModel {
     private static let transition: TimeInterval = 0.6
 
     /// Runs until the pose, interaction trigger, or view changes and cancels it.
-    static func perform(_ pose: DesktopPetPose, on cat: Entity, celebrating: Bool) async {
+    static func performIdle(_ pose: DesktopPetPose, on cat: Entity) async {
         guard let source = cat.availableAnimations.first?.definition else {
             DiagnosticLogger.shared.log(.lifecycle, "3D 小猫没有可播放的动作", level: .error)
             return
         }
         do {
-            if celebrating {
-                try await playOnce(DesktopPetAnimationPolicy.interactionClip, from: source, on: cat)
-            }
             var previousID: String?
             while true {
                 let clip = DesktopPetAnimationPolicy.nextIdle(
@@ -155,7 +177,12 @@ private enum DesktopPetModel {
                     excluding: previousID,
                     choice: Int.random(in: Int.min...Int.max)
                 )
-                play(clip, from: source, on: cat)
+                if clip.repeatsDuringIdle {
+                    play(clip, from: source, on: cat)
+                } else {
+                    try await playOnce(clip, from: source, on: cat)
+                    play(DesktopPetAnimationPolicy.baseLoop(for: pose), from: source, on: cat)
+                }
                 previousID = clip.id
                 try await Task.sleep(
                     for: .seconds(Double.random(in: DesktopPetAnimationPolicy.idleDelayRange))
@@ -163,6 +190,18 @@ private enum DesktopPetModel {
             }
         } catch {
             // Cancelled: the pose changed or the view went away.
+        }
+    }
+
+    static func performInteraction(on cat: Entity) async {
+        guard let source = cat.availableAnimations.first?.definition else {
+            DiagnosticLogger.shared.log(.lifecycle, "3D 小猫没有可播放的动作", level: .error)
+            return
+        }
+        do {
+            try await playOnce(DesktopPetAnimationPolicy.interactionClip, from: source, on: cat)
+        } catch {
+            // Cancelled by a newer touch or because the view went away.
         }
     }
 

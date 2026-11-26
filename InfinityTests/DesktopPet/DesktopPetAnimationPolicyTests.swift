@@ -46,4 +46,14 @@ struct DesktopPetAnimationPolicyTests {
         #expect(afterTouch == DesktopPetAnimationPolicy.idleCandidates(for: .eating))
         #expect(afterTouch != beforeTouch)
     }
+
+    @Test func transitionActionsArePlayedOnceBeforeReturningToALoop() throws {
+        let candidates = DesktopPetAnimationPolicy.idleCandidates(for: .idle)
+        let headTilt = try #require(candidates.first { $0.id == "head-tilt" })
+        let pawShift = try #require(candidates.first { $0.id == "paw-shift" })
+
+        #expect(!headTilt.repeatsDuringIdle)
+        #expect(!pawShift.repeatsDuringIdle)
+        #expect(DesktopPetAnimationPolicy.baseLoop(for: .idle).repeatsDuringIdle)
+    }
 }
