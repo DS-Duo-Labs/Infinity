@@ -141,21 +141,21 @@ Commit: `feat: animate and interact with PBR desktop cat`
 - Consumes: Task 3's yaw binding.
 - Produces: view-local overlay yaw changed by a two-finger `RotateGesture`; one-finger drag continues to update only overlay position.
 
-- [ ] **Step 1: Add failing gesture-state tests around extracted yaw math**
+- [x] **Step 1: Add failing gesture-state tests around extracted yaw math**
 
 Assert rotation accumulation wraps to `-π...π`, cancelling a rotation leaves persisted overlay position unchanged, and repeated hide/show still preserves only the position preference.
 
-- [ ] **Step 2: Run focused tests and confirm failure**
+- [x] **Step 2: Run focused tests and confirm failure**
 
 Run: `xcodebuild test -project Infinity.xcodeproj -scheme Infinity -destination 'platform=macOS' -only-testing:InfinityTests/DesktopPetPresentationTests`
 
 Expected: FAIL because yaw normalization/helper APIs do not exist.
 
-- [ ] **Step 3: Wire overlay yaw and rotation gestures**
+- [x] **Step 3: Wire overlay yaw and rotation gestures**
 
 On iOS, combine the existing one-finger move gesture with a two-finger `RotateGesture` passed into `DesktopPetModelView`; on macOS, preserve window dragging and use the model view's rotation gesture without changing window origin. Keep yaw ephemeral and out of `UserDefaults`.
 
-- [ ] **Step 4: Run complete automated verification**
+- [x] **Step 4: Run complete automated verification**
 
 Run: `usdchecker Infinity/Features/DesktopPet/Resources/DesktopPetCat.usdz`
 
@@ -165,7 +165,7 @@ Run: `xcodebuild build -project Infinity.xcodeproj -scheme Infinity -destination
 
 Expected: USD validation succeeds; all tests pass; macOS and iOS targets build without warnings introduced by this change.
 
-- [ ] **Step 5: Manually inspect both form factors and commit**
+- [x] **Step 5: Manually inspect both form factors and commit**
 
 Verify page framing, PBR materials, page single-finger yaw, overlay movement, overlay rotation, random idle transitions, touch interruption, state resumption, 2D selector, and Widget rendering.
 

@@ -120,9 +120,11 @@ private final class DesktopPetHostingView<Content: View>: NSHostingView<Content>
 private struct DesktopPetDesktopContent: View {
     let controller: DesktopPetDesktopWindowController
     @ObservedObject private var store = DesktopPetStore.shared
+    @AppStorage(DesktopPetView.showsModelKey) private var showsModel = true
+    @State private var yaw: Float = -0.6
 
     var body: some View {
-        DesktopPetAnimatedCat(state: store.state, frameInterval: 1.0 / 20)
+        cat
             .padding(6)
             .frame(
                 width: DesktopPetDesktopWindowController.windowSize.width,
@@ -134,6 +136,7 @@ private struct DesktopPetDesktopContent: View {
                     .onChanged { _ in controller.drag(ended: false) }
                     .onEnded { _ in controller.drag(ended: true) }
             )
+            .desktopPetRotation(yaw: $yaw, isEnabled: showsModel)
             .onTapGesture { store.pet() }
             .help(store.state.statusText(at: Date()))
             .contextMenu {
@@ -144,6 +147,15 @@ private struct DesktopPetDesktopContent: View {
                 Button("收起") { controller.setShown(false) }
             }
             .diagnosticScreen("桌面宠物窗口")
+    }
+
+    @ViewBuilder
+    private var cat: some View {
+        if showsModel {
+            DesktopPetModelView(state: store.state, framing: .overlay, yaw: $yaw)
+        } else {
+            DesktopPetAnimatedCat(state: store.state, frameInterval: 1.0 / 20)
+        }
     }
 }
 #endif

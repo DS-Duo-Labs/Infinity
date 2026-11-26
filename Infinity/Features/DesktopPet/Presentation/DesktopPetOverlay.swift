@@ -153,6 +153,7 @@ private struct DesktopPetOverlayContent: View {
     @ObservedObject private var store = DesktopPetStore.shared
     @GestureState private var dragOffset = CGSize.zero
     @AppStorage(DesktopPetView.showsModelKey) private var showsModel = true
+    @State private var yaw: Float = -0.6
 
     var body: some View {
         GeometryReader { proxy in
@@ -167,6 +168,7 @@ private struct DesktopPetOverlayContent: View {
                             .updating($dragOffset) { value, state, _ in state = value.translation }
                             .onEnded { controller.endDrag(translation: $0.translation, in: size) }
                     )
+                    .desktopPetRotation(yaw: $yaw, isEnabled: showsModel)
                     .onTapGesture {
                         if controller.showsActions {
                             controller.showsActions = false
@@ -200,7 +202,7 @@ private struct DesktopPetOverlayContent: View {
     @ViewBuilder
     private var cat: some View {
         if showsModel {
-            DesktopPetModelView(state: store.state, framing: .overlay)
+            DesktopPetModelView(state: store.state, framing: .overlay, yaw: $yaw)
         } else {
             DesktopPetAnimatedCat(state: store.state, frameInterval: 1.0 / 20)
         }

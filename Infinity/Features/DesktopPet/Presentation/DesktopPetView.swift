@@ -137,7 +137,7 @@ struct DesktopPetView: View {
 #if os(iOS)
                 tip("cube", "3D 小猫会随机更换待机动作，摸摸时也会回应。悬浮小猫沿用这里的样式，小组件仍是像素小猫。")
 #else
-                tip("cube", "3D 小猫会随机更换待机动作，摸摸时也会回应。桌面浮窗仍是像素小猫。")
+                tip("cube", "3D 小猫会随机更换待机动作，摸摸时也会回应。桌面浮窗沿用这里的样式。")
 #endif
             }
 #if os(iOS)
