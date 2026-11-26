@@ -32,6 +32,19 @@ xcodebuild test -project Infinity.xcodeproj -scheme Infinity \
 
 也可以直接在 Xcode 中打开 `Infinity.xcodeproj`，选择 `Infinity` scheme 后运行。
 
+### 3D 猫资源
+
+App 使用一份 PBR USDZ，并把源文件里的 10 个互斥动画变体合并成 RealityKit 可裁剪播放的连续时间轴。替换源模型后，用下面的命令重新生成资源和片段清单：
+
+```sh
+Tools/prepare_desktop_cat.sh \
+  /Users/fjwyz/Desktop/zzj/base_basic_pbr.usdz \
+  Infinity/Features/DesktopPet/Resources/DesktopPetCat.usdz \
+  Infinity/Features/DesktopPet/Resources/DesktopPetCatClips.json
+```
+
+脚本只依赖 macOS 自带的 USD 工具和 Python 标准库，并在写入后运行 `usdchecker`。
+
 ### iOS Simulator
 
 项目已在 Xcode 27.1 的 iPhone 17 Simulator 上验证通过，能够完成编译、安装和启动。使用 MobileBuildMCP 时可以运行：

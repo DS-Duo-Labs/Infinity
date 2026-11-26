@@ -1,0 +1,62 @@
+[
+  {
+    "id": "bb11298f_8dfd_4511_9a18_bc098179a6a7",
+    "startFrame": 0,
+    "endFrame": 23,
+    "duration": 0.7666666666666667
+  },
+  {
+    "id": "_7dca74e_1f7e_475b_a6c9_d0875a49d18e",
+    "startFrame": 24,
+    "endFrame": 373,
+    "duration": 11.633333333333333
+  },
+  {
+    "id": "_8b5a4a9_62d6_4957_a82d_f0e34af790eb",
+    "startFrame": 374,
+    "endFrame": 454,
+    "duration": 2.6666666666666665
+  },
+  {
+    "id": "_4b946ea_f7bf_4f17_b448_2c0066d5716b",
+    "startFrame": 455,
+    "endFrame": 485,
+    "duration": 1.0
+  },
+  {
+    "id": "_14b0f0e_cb65_4a31_b486_0e4135013a3d",
+    "startFrame": 486,
+    "endFrame": 524,
+    "duration": 1.2666666666666666
+  },
+  {
+    "id": "_c3ef566_1a81_4136_b103_afb8e711b768",
+    "startFrame": 525,
+    "endFrame": 552,
+    "duration": 0.9
+  },
+  {
+    "id": "_92a8ed8_124c_48be_87ac_c9ed7b983041",
+    "startFrame": 553,
+    "endFrame": 586,
+    "duration": 1.1
+  },
+  {
+    "id": "b889871d_742d_4897_9df9_90492823d33d",
+    "startFrame": 587,
+    "endFrame": 602,
+    "duration": 0.5
+  },
+  {
+    "id": "d86a975b_fd86_47a1_ac37_a734b6a15d85",
+    "startFrame": 603,
+    "endFrame": 789,
+    "duration": 6.2
+  },
+  {
+    "id": "f2acd72b_8dfd_424d_9cc9_b98bc4e51b6f",
+    "startFrame": 790,
+    "endFrame": 1365,
+    "duration": 19.166666666666668
+  }
+]
