@@ -106,25 +106,25 @@ Commit: `feat: add desktop cat animation policy`
 - Consumes: Task 2's clip/policy APIs and `state.lastPettedAt` as the interaction trigger.
 - Produces: `DesktopPetModelView(state:framing:yaw:)`, interruptible playback that re-evaluates the latest pose, and the existing 2D fallback on load failure.
 
-- [ ] **Step 1: Update the bundled-model test to fail on the old resource contract**
+- [x] **Step 1: Update the bundled-model test to fail on the old resource contract**
 
 Assert the loaded entity has an animation, its duration matches the final generated clip end at 30 fps, and the PBR model visual bounds are non-empty. Add a composition test covering `DesktopPetModelView` before and after a pet trigger without requiring successful rendering.
 
-- [ ] **Step 2: Run the focused presentation tests and confirm failure**
+- [x] **Step 2: Run the focused presentation tests and confirm failure**
 
 Run: `xcodebuild test -project Infinity.xcodeproj -scheme Infinity -destination 'platform=macOS' -only-testing:InfinityTests/DesktopPetPresentationTests`
 
 Expected: FAIL on the old merged-timeline duration or missing new initializer.
 
-- [ ] **Step 3: Refactor `DesktopPetModelView` playback**
+- [x] **Step 3: Refactor `DesktopPetModelView` playback**
 
 Replace old Rodin frame constants with Task 2 clips; accept an optional yaw binding, retain local yaw for the page, cancel the current playback task when pose or `lastPettedAt` changes, play interaction once, and then start the latest pose's randomized idle loop with RealityKit transition blending.
 
-- [ ] **Step 4: Update page copy and keep the fallback behavior**
+- [x] **Step 4: Update page copy and keep the fallback behavior**
 
 Keep the pixel selector and `DesktopPetAnimatedCat` fallback; update tips so they describe varied idle motion rather than the old fixed lying behavior.
 
-- [ ] **Step 5: Run focused tests and commit**
+- [x] **Step 5: Run focused tests and commit**
 
 Expected: all presentation and policy tests pass.
 

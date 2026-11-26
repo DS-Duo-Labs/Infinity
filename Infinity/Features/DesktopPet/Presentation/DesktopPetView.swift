@@ -135,9 +135,9 @@ struct DesktopPetView: View {
         VStack(alignment: .leading, spacing: 8) {
             if showsModel {
 #if os(iOS)
-                tip("cube", "3D 小猫平时安静趴着，偶尔四处张望。悬浮小猫也用这里选的样式，小组件仍是像素小猫。")
+                tip("cube", "3D 小猫会随机更换待机动作，摸摸时也会回应。悬浮小猫沿用这里的样式，小组件仍是像素小猫。")
 #else
-                tip("cube", "3D 小猫平时安静趴着，偶尔四处张望。桌面浮窗仍是像素小猫。")
+                tip("cube", "3D 小猫会随机更换待机动作，摸摸时也会回应。桌面浮窗仍是像素小猫。")
 #endif
             }
 #if os(iOS)
