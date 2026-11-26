@@ -75,21 +75,21 @@ Commit: `feat: prepare PBR desktop cat asset`
 - Consumes: `DesktopPetPose`, previous clip ID, and an injected integer/random interval source.
 - Produces: `DesktopPetAnimationClip`, `DesktopPetAnimationPolicy.idleCandidates(for:)`, `nextIdle(for:excluding:choice:)`, `interactionClip`, and `idleDelayRange`.
 
-- [ ] **Step 1: Add failing policy tests**
+- [x] **Step 1: Add failing policy tests**
 
 Test names and assertions: `idleCandidatesCoverEveryPose` asserts every pose has at least one clip; `nextIdleAvoidsImmediateRepeat` asserts a repeated ID is excluded when alternatives exist; `singleCandidateRemainsPlayable` asserts no empty selection; `interactionAlwaysOutranksIdle` asserts the interaction request wins; `resumeUsesLatestPose` changes pose during feedback and asserts the next candidates belong to the new pose.
 
-- [ ] **Step 2: Run the focused tests and confirm failure**
+- [x] **Step 2: Run the focused tests and confirm failure**
 
 Run: `xcodebuild test -project Infinity.xcodeproj -scheme Infinity -destination 'platform=macOS' -only-testing:InfinityTests/DesktopPetAnimationPolicyTests`
 
 Expected: FAIL because the policy types do not exist.
 
-- [ ] **Step 3: Implement the policy and map all 10 generated ranges**
+- [x] **Step 3: Implement the policy and map all 10 generated ranges**
 
 Define `DesktopPetAnimationClip: Hashable, Sendable` with `id`, `frames`, `speed`, and computed duration. Keep randomness injected so tests are deterministic; use a 25...60 second idle delay and prevent immediate repeats when the candidate pool has multiple clips.
 
-- [ ] **Step 4: Run focused tests and commit**
+- [x] **Step 4: Run focused tests and commit**
 
 Expected: all `DesktopPetAnimationPolicyTests` pass.
 
