@@ -20,6 +20,10 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>InfinityAppGroupIdentifier</key>
 	<string>$(APP_GROUP_IDENTIFIER)</string>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>∞ 需要闹钟权限，以便在计划时间准时通过强提醒闹钟通知你，并支持稍后提醒。</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.lifestyle</string>
 	<key>UIApplicationSceneManifest</key>

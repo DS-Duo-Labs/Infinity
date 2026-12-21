@@ -23,3 +23,6 @@ install.sh
 *.mobileprovision
 *.provisionprofile
 *.p12
+
+# Local temporary vlog keyframes
+zzj_vlog_frames/

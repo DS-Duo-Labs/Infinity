@@ -7,8 +7,8 @@ import Testing
 struct DesktopPetPresentationTests {
     @Test func rootViewCanBeComposedWithAnInjectedStore() {
         let defaults = UserDefaults(suiteName: "InfinityTests.Presentation.\(UUID().uuidString)")!
-        let store = DesktopPetStore(defaults: defaults, now: { Date(timeIntervalSinceReferenceDate: 800_000_000) })
-        _ = RootView(store: store)
+        let store = ReminderStore(defaults: defaults)
+        _ = RootView(reminderStore: store)
     }
 
     @Test func bundledModelContainsTheMergedAnimationTimeline() async throws {

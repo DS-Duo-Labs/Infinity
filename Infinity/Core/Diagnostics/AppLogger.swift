@@ -1,7 +1,11 @@
+import Foundation
 import OSLog
 
 enum AppLogger {
-    private static let logger = Logger(subsystem: "com.example.infinity", category: "desktop-pet")
+    private static let logger = Logger(
+        subsystem: Bundle.main.bundleIdentifier ?? "com.example.infinity",
+        category: "infinity"
+    )
 
     static func info(_ message: String) {
         logger.info("\(message, privacy: .public)")

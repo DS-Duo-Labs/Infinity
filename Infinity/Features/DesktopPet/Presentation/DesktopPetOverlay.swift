@@ -29,7 +29,11 @@ final class DesktopPetOverlayController: ObservableObject {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        isEnabled = defaults.bool(forKey: Self.shownKey)
+        if defaults.object(forKey: Self.shownKey) == nil {
+            isEnabled = true
+        } else {
+            isEnabled = defaults.bool(forKey: Self.shownKey)
+        }
         if let stored = defaults.array(forKey: Self.positionKey) as? [Double], stored.count == 2 {
             position = CGPoint(x: stored[0], y: stored[1])
         } else {
