@@ -339,4 +339,4 @@ git tag -a "$NEXT_TAG" -m "$TAG_MESSAGE"
 log "推送到 ${REMOTE}（${RELEASE_BRANCH} + ${NEXT_TAG}）"
 git push "$REMOTE" "$RELEASE_BRANCH" "$NEXT_TAG"
 
-log "完成：已推送 $NEXT_TAG，Xcode Cloud 将自动触发构建"
+log "完成：已推送 ${NEXT_TAG}，Xcode Cloud 将自动触发构建"
