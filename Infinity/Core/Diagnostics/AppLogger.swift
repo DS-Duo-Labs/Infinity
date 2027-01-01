@@ -3,7 +3,7 @@ import OSLog
 
 enum AppLogger {
     private static let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier ?? "com.example.infinity",
+        subsystem: Bundle.main.bundleIdentifier ?? "com.huangshuai.infinity",
         category: "infinity"
     )
 

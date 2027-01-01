@@ -4,7 +4,7 @@
 
 - Display Name：`∞`
 - Product / App Store Name：`Infinity`
-- Bundle Identifier：`com.example.infinity`
+- Bundle Identifier：`com.huangshuai.infinity`
 - 最低系统：iOS / iPadOS 26.0、macOS 26.0
 
 ## 功能
@@ -60,10 +60,10 @@ mobilebuildmcp simulator build-and-run \
 
 真机运行前，在 Xcode 的 App 和 `InfinityWidgetExtension` target 中选择同一个 Apple Developer Team，并确认以下标识符均已注册或允许自动签名：
 
-- App：`com.example.infinity`
-- Widget：`com.example.infinity.widget`
-- App Group：`group.com.example.infinity`
+- App：`com.huangshuai.infinity`
+- Widget：`com.huangshuai.infinity.widget`
+- App Group：`group.com.huangshuai.infinity`
 
 真机安装还要求设备运行 iOS / iPadOS 26.0 或更高版本，并在设备上信任开发者证书。项目不会提交或包含个人签名证书、Provisioning Profile、Xcode 用户数据或构建产物。
 
-真机或归档前，在 Xcode 中为 App 和 Widget 选择同一开发团队，并在开发者账户中配置 `group.com.example.infinity` App Group。
+真机或归档前，在 Xcode 中为 App 和 Widget 选择同一开发团队，并在开发者账户中配置 `group.com.huangshuai.infinity` App Group。

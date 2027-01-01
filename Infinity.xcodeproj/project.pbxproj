@@ -431,11 +431,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				"APP_GROUP_IDENTIFIER[sdk=iphoneos*]" = group.com.huangshuai.infinity;
-				"APP_GROUP_IDENTIFIER[sdk=macosx*]" = group.com.huangshuai.infinity;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER)";
-				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.huangshuai.infinity;
-				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = com.huangshuai.infinity;
 				PRODUCT_NAME = Infinity;
 				REGISTER_APP_GROUPS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
@@ -462,11 +458,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				"APP_GROUP_IDENTIFIER[sdk=iphoneos*]" = group.com.huangshuai.infinity;
-				"APP_GROUP_IDENTIFIER[sdk=macosx*]" = group.com.huangshuai.infinity;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER)";
-				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.huangshuai.infinity;
-				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = com.huangshuai.infinity;
 				PRODUCT_NAME = Infinity;
 				REGISTER_APP_GROUPS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
@@ -489,9 +481,7 @@
 					"$(inherited)",
 					"@executable_path/../../Frameworks",
 				);
-				"APP_GROUP_IDENTIFIER[sdk=iphoneos*]" = group.com.huangshuai.infinity;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(WIDGET_BUNDLE_IDENTIFIER)";
-				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.huangshuai.infinity.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -513,9 +503,7 @@
 					"$(inherited)",
 					"@executable_path/../../Frameworks",
 				);
-				"APP_GROUP_IDENTIFIER[sdk=iphoneos*]" = group.com.huangshuai.infinity;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(WIDGET_BUNDLE_IDENTIFIER)";
-				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.huangshuai.infinity.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

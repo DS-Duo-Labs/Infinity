@@ -20,7 +20,7 @@ App 中的显式喂食或摸摸会创建新的可用状态，但保留异常副�
 
 同一 App Target 通过条件编译支持 iOS、iPadOS 和 macOS。iOS/iPadOS 使用独立透传 `UIWindow` 承载悬浮宠物；macOS 使用无边框 `NSPanel`。两者都复用相同 Store 和展示组件。
 
-Widget Extension 直接编译领域状态、像素场景和 Sprite 三个共享源码文件，避免复制状态键或绘制逻辑。App 与 Widget 的 entitlements 都声明 `group.com.example.infinity`。
+Widget Extension 直接编译领域状态、像素场景和 Sprite 三个共享源码文件，避免复制状态键或绘制逻辑。App 与 Widget 的 entitlements 都声明 `group.com.huangshuai.infinity`。
 
 ## Branding
 
